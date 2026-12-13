@@ -404,6 +404,58 @@ nav{z-index:1000}
 @keyframes mbtw{0%,100%{filter:brightness(1);box-shadow:0 0 0 1px rgba(255,215,122,.5),0 0 6px rgba(255,215,122,.35)}50%{filter:brightness(1.7);box-shadow:0 0 0 1px rgba(255,244,194,.95),0 0 16px rgba(255,215,122,.95)}}
 @keyframes mbsh{to{background-position:-220% 0}}
 @media (prefers-reduced-motion:reduce){.mb.top,.mb.top s{animation:none}}
+
+/* ===== v11 ===== */
+/* Recouvrement : colonnes « 2027 » et « SOLDE (F CFA) » réduites comme dans le tableau Bilan */
+.sv th:first-child,.sv td:first-child{min-width:0!important;width:88px;max-width:96px;padding:7px 5px!important;font-size:10.5px!important;letter-spacing:.1px}
+.sv th:last-child,.sv td:last-child{min-width:0!important;width:80px;padding:7px 5px!important;font-size:11.5px!important;letter-spacing:0}
+/* Récap - Livraisons : barres de même longueur, alignées au même niveau (section pliée ou dépliée) */
+:root{--lw:clamp(104px,31vw,122px);--lt:clamp(84px,27vw,112px)}
+details.rc-c.lvd>summary{justify-content:flex-start;gap:8px}
+details.rc-c.lvd>summary .ml{display:flex;align-items:center;gap:6px;flex:0 0 var(--lw);width:var(--lw);white-space:nowrap}
+details.rc-c.lvd>summary .mw{display:flex;flex-direction:column;gap:3px;flex:0 0 var(--lt);width:var(--lt)}
+details.rc-c.lvd>summary .sr{margin-left:auto}
+details.rc-c.lvd[open]>summary .mw{display:none}
+.mw .ma,.lvs .la{color:#ffd77a;font-weight:800;white-space:nowrap;line-height:1.1;font-size:clamp(10.5px,3.3vw,12.5px)}
+.lvs .la{flex:0 0 var(--lw);width:var(--lw)}
+.mw .mb{display:block;width:100%;height:7px;margin:0;vertical-align:baseline}
+.lvs{gap:8px}.lvs .bar{flex:0 0 var(--lt);width:var(--lt);height:7px;margin:0;border-radius:999px}.lvs .bar s{border-radius:999px}
+details.rc-c.nol .bar s{background:#ff7a9c}
+/* barre la plus élevée : doux scintillement (pliée comme dépliée) */
+.mb.top,.lvs .bar.top{box-shadow:0 0 0 1px rgba(255,215,122,.3),0 0 4px rgba(255,215,122,.25);animation:mbsoft 3.6s ease-in-out infinite}
+.mb.top s,.lvs .bar.top s{background:linear-gradient(90deg,#3AFEEB,#ffe9a8,#ffd77a,#3AFEEB);background-size:240% 100%;animation:mbsh 4.4s linear infinite}
+@keyframes mbsoft{0%,100%{filter:brightness(1);box-shadow:0 0 0 1px rgba(255,215,122,.3),0 0 4px rgba(255,215,122,.25)}50%{filter:brightness(1.2);box-shadow:0 0 0 1px rgba(255,240,190,.55),0 0 9px rgba(255,215,122,.5)}}
+@media (prefers-reduced-motion:reduce){.mb.top,.mb.top s,.lvs .bar.top,.lvs .bar.top s{animation:none}}
+/* BL : libellé et montant (à droite) sur la même ligne */
+ul.lv>li{display:block!important}
+ul.lv>li .bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;min-width:0}
+ul.lv>li .bh b{min-width:0;overflow-wrap:anywhere}
+ul.lv>li small{display:block;margin-top:2px}
+/* Récap - Ventes : libellé TOP 20 toujours à droite de l'émoji, même sur plusieurs lignes */
+.acc-h .ah{display:flex;align-items:flex-start;gap:8px;min-width:0;flex:1}
+.acc-h .ah .ei{flex:0 0 auto;line-height:1.3}
+.acc-h .at{min-width:0;overflow-wrap:anywhere}
+.acc-h em{align-self:flex-start;line-height:1.3}
+/* Récap - Trésorerie : DÉTAIL PAR MOIS */
+.rc-t{min-width:0!important;width:max-content}
+.rc-t th.wc,.rc-t td.wc{width:84px;min-width:84px;max-width:84px;text-align:center}
+.rc-t th.wc{white-space:normal;line-height:1.15;vertical-align:middle}
+.rc-d>summary h3{white-space:normal;line-height:1.25;padding-right:8px}
+.rc-t td.c-ca{--hc:#5AB0FF;color:#5AB0FF;font-weight:700}
+.rc-t td.c-rec{--hc:#e8fbff}
+.rc-t td.c-ver{--hc:#ffd77a;color:#ffd77a;font-weight:700}
+.rc-t td.c-dep{--hc:#ff6b6b;color:#ff6b6b;font-weight:700}
+.rc-t td.c-vv{--hc:#4be38a;color:#4be38a;font-weight:700}
+.rc-t td.c-tx{--hc:#3AFEEB;color:#3AFEEB;font-weight:700}
+.rc-t tr.tot>td.c-ca{color:#8cc8ff}.rc-t tr.tot>td.c-ver{color:#ffe7a8}.rc-t tr.tot>td.c-dep{color:#ff9c9c}.rc-t tr.tot>td.c-vv{color:#7dffb0}.rc-t tr.tot>td.c-tx{color:#7ffff1}.rc-t tr.tot>td.c-rec{color:#fff}
+.rc-t td .hi{position:relative;display:inline-block;z-index:0}
+.rc-t td .hi::after{content:"";position:absolute;left:-5px;right:-5px;top:-4px;bottom:-4px;border-radius:50%;border:1.5px solid var(--hc,#fff);box-shadow:0 0 6px var(--hc,#fff);opacity:.2;pointer-events:none;animation:hitw 3.2s ease-in-out infinite}
+@keyframes hitw{0%,100%{opacity:.18;transform:scale(.97)}50%{opacity:.8;transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.rc-t td .hi::after{animation:none;opacity:.6}}
+/* Récap - Produits : étiquette « Nouveau » */
+.nvx{display:inline-block;margin-left:7px;padding:0 6px;border:1px solid #ff4d5e;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.3px;color:#ff4d5e;text-shadow:0 0 6px rgba(255,77,94,.8);vertical-align:1px;animation:nvtw 1.1s ease-in-out infinite}
+@keyframes nvtw{0%,100%{opacity:1;box-shadow:0 0 3px rgba(255,77,94,.5)}50%{opacity:.5;box-shadow:0 0 10px rgba(255,77,94,.95)}}
+@media (prefers-reduced-motion:reduce){.nvx{animation:none}}
 </style></head><body>
 <div id="login"><img src="icon-512.png" alt="" onerror="this.onerror=null;this.src='logo_pharma_gestion_512.png'"><h1>Gestion Pharmacie - EPHD Sandégué 2027</h1><p>Connectez-vous avec votre compte Microsoft pour accéder au classeur.</p><button class="p" onclick="signIn()">Se connecter</button><p id="err" style="color:var(--ko)"></p></div>
 <div id="app" class="hide">
@@ -546,7 +598,7 @@ async function recou(){const sh=enc("SOLVABILITÉ"),d=await g(`/worksheets('${sh
  <text id="pcv" x="90" y="91" text-anchor="middle" fill="#f1f7f7" font-size="36" font-weight="800" letter-spacing="-.5">${Math.round(pc*100)}%</text>
  <text x="90" y="106" text-anchor="middle" fill="#6ff0a8" font-size="6.1" font-weight="700" letter-spacing=".35">TAUX DE RECOUVREMENT NPSP</text>
  <text x="90" y="116" text-anchor="middle" fill="#6ff0a8" font-size="6.1" font-weight="700" letter-spacing=".35">${yr}</text></svg>
- <h2 style="font-size:15px">${T[0][0]}</h2><div class="sc"><table class="sv">${T.slice(1,6).map((r,i)=>`<tr class="${cl[i]}">${r.map((c,j)=>i==0?`<th>${c}</th>`:`<td>${j==0&&/^\s*Factures échues/i.test(c)?"FACTURES ÉCHUES **":j>0?gc(c):c}</td>`).join("")}</tr>`).join("")}</table></div><p class="fn">${fixFn(T[6][0]||"")}</p><p class="fn">** Factures échues depuis le 1er janvier de l'année en cours.</p>`;initHsb();eqRows();fitRec();countUp($("pcv"),Math.round(pc*100))}
+ <h2 style="font-size:15px">${T[0][0]}</h2><div class="sc"><table class="sv">${T.slice(1,6).map((r,i)=>`<tr class="${cl[i]}">${r.map((c,j)=>i==0?`<th>${j==r.length-1&&/^\s*SOLDE\s*$/i.test(String(c))?"SOLDE (F CFA)":c}</th>`:`<td>${j==0&&/^\s*Factures échues/i.test(c)?"FACTURES ÉCHUES **":j>0?(j==r.length-1?gc(c).replace(/[\s\u00a0]*F[\s\u00a0]*CFA/gi,""):gc(c)):c}</td>`).join("")}</tr>`).join("")}</table></div><p class="fn">${fixFn(T[6][0]||"")}</p><p class="fn">** Factures échues depuis le 1er janvier de l'année en cours.</p>`;initHsb();eqRows();fitRec();countUp($("pcv"),Math.round(pc*100))}
 const gc=c=>{const s=String(c==null?"":c).replace(/(\d),(?=\d{3}(?!\d))/g,"$1"),m=s.match(/^\s*(-?)([\d\s\u00a0\u202f]+)(?:[.,]\d+)?\s*(F\s*CFA)?\s*$/);if(!m)return s;const d=m[2].replace(/\D/g,"");return d?(m[1]||"")+grp(d)+(m[3]?"\u00a0F\u00a0CFA":""):s};
 /* Recouvrement : tout le contenu tient sur la hauteur de l'écran (pas de défilement vertical) ; seul le tableau défile horizontalement */
 const fixFn=t=>{t=String(t).trim().replace(/^\*\s*(?!\*)/,"* ");return/[.!?]$/.test(t)?t:t?t+".":t};
@@ -575,49 +627,69 @@ const pc1=(v,d=1)=>fn((+v||0)*100,d)+" %",fc=v=>fn(v)+"\u00a0F\u00a0CFA",kk=v=>v
 const dv=(v,f)=>typeof v==="number"?f(v):"—";
 const tcol=t=>{const c={};t.h.forEach((h,i)=>c[nz(h)]=i);return c};
 const CAT={urg:["URGENT","À COMMANDER EN URGENCE"],sug:["SUGGÉRÉ","SUGGESTIONS"],ok:["SUFFISANT","STOCK SUFFISANT"],rup:["RUPTURE","NON DISPONIBLES (STOCK = 0)"],sv:["À SURVEILLER","À SURVEILLER"]};
-const EMO={urg:"🚨",sug:"💡",ok:"✅",rup:"⛔",sv:"👁️"};
+const EMO={urg:"🚨",sug:"💡",ok:"✅",rup:"⛔",sv:"👁️"},OBC={urg:"#ff6b6b",sug:"#ffa94d",ok:"#4be38a",sv:"#5aa9ff"};
 const cap=m=>m.charAt(0)+m.slice(1).toLowerCase();
 /* Les fiches produits sont rapprochées du classeur par le NOM normalisé (sans accents, espaces ni casse) : plus de décalage si un produit est ajouté, retiré ou renommé dans Excel. */
-function prepRC(){const A=RC.d.a,B=RC.d.b,ca=tcol(A),cb=tcol(B),G=(r,c,k)=>r[c[nz(k)]],M2={},PM=RC.d.pm||{},mi=new Date().getMonth(),isN=x=>typeof x==="number",isE=x=>typeof x==="string"&&/^#/.test(x),
- mk=t=>{if(!t)return null;const c=tcol(t),m=new Map();t.r.forEach(r=>{const n=nz(r[c.PRODUITSDCI]);if(n&&!m.has(n))m.set(n,r)});return{c,m}},SC=mk(RC.d.sc),SP=mk(RC.d.sp),hasS=!!(SC||SP),
- /* Les formules RECAP / RECAP2 d'Excel utilisent TEXT(TODAY();"mmmm") : Microsoft Graph (anglais) ne trouve alors aucun tableau STOCK_<MOIS>. Les valeurs sont donc recalculées ici, à partir des tableaux STOCK_<MOIS>, avec la même logique que les formules du classeur. */
- sg=(S,n,k)=>{if(!S)return undefined;const r=S.m.get(nz(n));if(!r)return undefined;const v=r[S.c[nz(k)]];return v===undefined||v===null?"":v},
- pick=(n,k)=>{let v=sg(SC,n,k);if(v===undefined)v=sg(SP,n,k);return v},
- price=(n,k)=>{const v=pick(n,"PRIX UNITAIRE "+k);return v===undefined?null:(v===""?0:nv(v))},
- unit=n=>{const v=pick(n,"UNITÉ DE COMPTAGE");return v===undefined||v===""||/🚫/.test(String(v))?"":String(v)};
+function prepRC(){const A=RC.d.a,B=RC.d.b,ca=tcol(A),cb=tcol(B),G=(r,c,k)=>r[c[nz(k)]],M2={},PM=RC.d.pm||{},mi=new Date().getMonth(),isN=x=>typeof x==="number",isNA=x=>typeof x==="string"&&/^#N\/A/i.test(x),qn=x=>isN(x)?x:0,
+ mk=t=>{if(!t)return null;const c=tcol(t),m=new Map();t.r.forEach(r=>{const n=nz(r[c.PRODUITSDCI]);if(n&&!m.has(n))m.set(n,r)});return{c,m}},
+ TM={},tbl=m=>{if(!(m in TM))TM[m]=mk((RC.d.tm||{})[m]);return TM[m]},cur=MOIS[mi],pre=MOIS[(mi+11)%12],hasS=!!(tbl(cur)||tbl(pre)),
+ /* Les formules RECAP / RECAP2 d'Excel utilisent TEXT(TODAY();"mmmm") : Microsoft Graph (anglais) ne trouve alors aucun tableau STOCK_<MOIS>. Les valeurs sont donc recalculées ici, à partir des tableaux STOCK_<MOIS>, avec exactement la logique des formules actuelles du classeur. */
+ cell=(m,n,k)=>{const S=tbl(m);if(!S)return undefined;const r=S.m.get(nz(n));if(!r)return undefined;const v=r[S.c[nz(k)]];return v===undefined||v===null?"":v},
+ /* TEXT(x;"# ##0") : signe conservé même si l'arrondi donne 0, séparateur avant les 3 derniers chiffres */
+ txt=v=>{const s=String(Math.round(Math.abs(v)));return(v<0?"-":"")+(s.length>3?s.slice(0,-3)+"\u00a0"+s.slice(-3):s)},
+ AR=new Map();A.r.forEach(r=>{const n=nz(r[ca.PRODUITSDCI]);if(n&&!AR.has(n))AR.set(n,MOIS.map(m=>G(r,ca,m)))});
+ /* RECAP[UNITÉ DE COMPTAGE] : tableau STOCK_ du 1er mois dont la valeur est un nombre ou #N/A */
+ const unitOf=n=>{const v=AR.get(nz(n));if(!v)return"";const i=v.findIndex(x=>isN(x)||isNA(x));if(i<0)return"";const u=cell(MOIS[i],n,"UNITÉ DE COMPTAGE");return u===undefined||u===""||/🚫/.test(String(u))?"":String(u)},
+ /* RECAP2[PRIX ...] : tableau STOCK_ du 1er mois en #N/A, sinon du dernier mois numérique ; cellule vide = 🚫 */
+ priceOf=(n,raw,k)=>{let i=raw.findIndex(isNA);if(i<0)for(let j=11;j>=0;j--)if(isN(raw[j])){i=j;break}if(i<0)return null;const v=cell(MOIS[i],n,"PRIX UNITAIRE "+k);return v===undefined||v===""?null:nv(v)};
  const B2=[];let totCA=0;
  B.r.forEach(r=>{const n=String(G(r,cb,"PRODUITS (DCI)")||"").trim();if(!n||/^total$/i.test(n))return;const raw=MOIS.map(m=>G(r,cb,m)),v=raw.map(x=>isN(x)?x:0),ca2=raw.reduce((t,x)=>t+(isN(x)?x:0),0);totCA+=ca2;B2.push({r,n,raw,v,ca2})});
- B2.forEach(o=>{const{r,n,raw,v,ca2}=o;let pa,pv,mg,va,u;
-  if(hasS){pa=price(n,"ACHAT");pv=price(n,"VENTE");u=unit(n)}else{pa=nv(G(r,cb,"PRIX D'ACHAT UNITAIRE"));pv=nv(G(r,cb,"PRIX DE VENTE UNITAIRE"));u=String(G(r,cb,"UNITE DE COMPTAGE")||"")}
-  mg=(pa!=null&&pv!=null)?pv-pa:0;
-  const X=mi>=2?raw[mi-2]:null,Y=mi>=1?raw[mi-1]:null;
-  va=(isN(X)&&isN(Y))?(Y>X?"▲":Y<X?"▼":"▬")+(Y===X?" ":" "+grp(Math.abs(Y-X))+" F CFA"):"🚫";
+ B2.forEach(o=>{const{r,n,raw,v,ca2}=o;let pa,pv,u;
+  if(hasS){pa=priceOf(n,raw,"ACHAT");pv=priceOf(n,raw,"VENTE");u=unitOf(n)}else{pa=nv(G(r,cb,"PRIX D'ACHAT UNITAIRE"));pv=nv(G(r,cb,"PRIX DE VENTE UNITAIRE"));u=String(G(r,cb,"UNITE DE COMPTAGE")||"")}
+  const mg=(pa!=null&&pv!=null)?pv-pa:0,k=raw.filter(isN).length,X=k>=2?raw[k-2]:null,Y=k>=2?raw[k-1]:null,
+   va=(isN(X)&&isN(Y))?(Y>X?"▲":Y<X?"▼":"▬")+(Y===X?" ":" "+grp(Math.abs(Y-X))+" F CFA"):"🚫";
   M2[nz(n)]={u,pa,pv,mg,va,v,ca:ca2,pca:totCA?ca2/totCA:0}});
- const KEYS=["REPORT_JUIL","REPORT_AOÛT","REPORT_SEPT","REPORT_OCT","REPORT_NOV","REPORT_DÉC",...MOIS],qn=x=>(typeof x==="number"?x:0);
+ const KEYS=["REPORT_JUIL","REPORT_AOÛT","REPORT_SEPT","REPORT_OCT","REPORT_NOV","REPORT_DÉC",...MOIS];
  RC.P=[];A.r.forEach(r=>{const n=String(G(r,ca,"PRODUITS (DCI)")||"").trim();if(!n)return;
   const m2=M2[nz(n)]||{u:"",pa:null,pv:null,mg:0,va:"",v:MOIS.map(()=>0),ca:0,pca:0},raw=KEYS.map(k=>G(r,ca,k)),
-   q=MOIS.map((m,i)=>qn(raw[6+i])),tot=q.reduce((t,x)=>t+x,0),win=raw.slice(mi,mi+6),cmm=win.some(isE)?0:(()=>{const a=win.filter(isN);return a.length?a.reduce((t,x)=>t+x,0)/a.length:0})();
-  let u=hasS?(unit(n)||m2.u):String(G(r,ca,"UNITE DE COMPTAGE")||m2.u||""),sd,ms,obs;
+   q=MOIS.map((m,i)=>qn(raw[6+i])),tot=q.reduce((t,x)=>t+x,0),
+   /* CONSOMMATION MENSUELLE MOYENNE : moyenne des (au plus) 6 dernières valeurs numériques de REPORT_JUIL:DÉCEMBRE */
+   nums=raw.filter(isN),k6=Math.min(6,nums.length),cmm=k6?nums.slice(-k6).reduce((t,x)=>t+x,0)/k6:0;
+  let u=hasS?(unitOf(n)||m2.u):String(G(r,ca,"UNITE DE COMPTAGE")||m2.u||""),sd,ms,obs;
   const up=nz(n)==="FERSIROP200ML"?3:1,mn=nz(n)==="FERSIROP200ML"?up+1:up+.25,mxs=mn+1;
-  if(hasS){const rc=SC&&SC.m.get(nz(n)),rp=SP&&SP.m.get(nz(n)),gv=(S,row,k)=>{const v=row[S.c[nz(k)]];return v===undefined||v===null?"":v};
-   let v9=rc?gv(SC,rc,"STOCK INVENTORIÉ"):"";const som=(rc?qn(gv(SC,rc,"STOCK INITIAL")):0)+(rc?qn(gv(SC,rc,"STOCK ENTRÉ")):0);
-   let vp;if(rp){const x=gv(SP,rp,"STOCK INVENTORIÉ");vp=x!==""?x:"🚫"}else vp="0";
-   sd=v9!==""?v9:(som!==0?som:vp);if(typeof sd==="string"&&sd!==""&&!isNaN(+sd))sd=+sd;
-   ms=isN(sd)&&cmm?sd/cmm:0;
-   const qac=Math.round((mxs+.25)*cmm-(isN(sd)?sd:0)),qs=(qac<0?"-":"")+grp(Math.abs(qac));
-   obs=cmm===0?"À SURVEILLER":(ms>up&&ms<=mxs?qs+" SUGGÉRÉE(S)":(ms<=up?qs+" À COMMANDER EN URGENCE":"STOCK SUFFISANT"))}
+  if(hasS){
+   /* STOCK DISPO & UTILISABLE : #N/A le mois précédent => NON INVENTORIÉ ; 12 mois renseignés => STOCK INVENTORIÉ de DÉCEMBRE ;
+      sinon STOCK INVENTORIÉ du mois courant s'il est numérique, sinon STOCK INITIAL + STOCK ENTRÉ */
+   const prv=raw[6+(mi+11)%12],all12=MOIS.every((m,i)=>isN(raw[6+i])),vi=cell(cur,n,"STOCK INVENTORIÉ"),
+    nm=x=>x===undefined||x===""?0:(isN(x)?x:NaN),som=nm(cell(cur,n,"STOCK INITIAL"))+nm(cell(cur,n,"STOCK ENTRÉ")),fb=isNaN(som)?"🚫":som;
+   if(isNA(prv))sd="NON INVENTORIÉ";
+   else if(all12){const v=cell("DÉCEMBRE",n,"STOCK INVENTORIÉ");sd=v===undefined?"#N/A":(v===""?0:v)}
+   else sd=isN(vi)?vi:fb;
+   if(typeof sd==="string"&&sd!==""&&!isNaN(+sd))sd=+sd;
+   /* MOIS DE STOCK DISPONIBLE = IFERROR(stock / conso ; NA) ; OBSERVATIONS = formule du classeur */
+   ms=(isN(sd)&&cmm)?sd/cmm:null;
+   if(cmm===0)obs="À SURVEILLER";
+   else if(ms===null)obs="NON INVENTORIÉ";
+   else{const qs=txt((mxs+.25)*cmm-sd);obs=(ms>up&&ms<=mxs)?qs+" SUGGÉRÉE(S)":(ms<=up?qs+" À COMMANDER EN URGENCE":"STOCK SUFFISANT")}}
   else{sd=G(r,ca,"STOCK DISPO & UTILISABLE");ms=G(r,ca,"MOIS DE STOCK DISPONIBLE");obs=String(G(r,ca,"OBSERVATIONS")||"")}
-  const cat=/COMMANDER EN URGENCE/i.test(obs)?"urg":/SUG/i.test(obs)?"sug":/STOCK SUFFISANT/i.test(obs)?"ok":"sv",rup=(sd===0||sd==="");
-  RC.P.push({n,u,mg:m2.mg,q,tot,cmm,sd,ms,obs,pcaA:m2.pca,pcaM:(nz(n) in PM)?PM[nz(n)]:null,cat,rup,m2})});
+  /* répartition : celle du texte OBSERVATIONS ; « Rupture » = STOCK DISPO & UTILISABLE = 0 (hors de « Tous ») */
+  const cat=/COMMANDER EN URGENCE/i.test(obs)?"urg":/SUG/i.test(obs)?"sug":/STOCK SUFFISANT/i.test(obs)?"ok":"sv",rup=(sd===0);
+  /* « Nouveau » : produit absent de STOCK_REPORT, apparu dans le tableau d'un mois ; étiquette conservée 2 mois (mois d'apparition + le suivant) */
+  const inRep=raw.slice(0,6).some(x=>x!==undefined&&x!=="🚫"),f1=raw.slice(6).findIndex(x=>x!==undefined&&x!=="🚫"),nw=!inRep&&f1>=0&&mi>=f1&&mi-f1<2;
+  RC.P.push({n,u,mg:m2.mg,q,tot,cmm,sd,ms,obs,pcaA:m2.pca,pcaM:(nz(n) in PM)?PM[nz(n)]:null,cat,rup,nw,m2})});
  const C=RC.d.c,cc=tcol(C),lab=r=>String(r[0]||"").trim(),T={m:[],tot:null,fin:null};
  C.r.forEach(r=>{const l=lab(r),o={l,ca:nv(r[cc.CHIFFREDAFFAIRES]!==undefined?r[cc.CHIFFREDAFFAIRES]:r[cc.CHIFFREDAFFAIRE]),rec:nv(r[cc.RECETTES]),ver:nv(r[cc.MONTANTTOTALVERSE]),dep:nv(r[cc.DEPENSES]),tx:nv(r[cc.TAUXDERECOUVREMENTNPSP]),tn:(typeof r[cc.TAUXDERECOUVREMENTNPSP]==="number"?r[cc.TAUXDERECOUVREMENTNPSP]:null),vv:nv(r[cc.VERSEMENTNPSPVALIDE])};
   if(MOIS.includes(l))T.m.push(o);else if(/^total/i.test(l))T.tot=o;else if(/^fin/i.test(l))T.fin=o});RC.T=T}
 /* Synchronisation : à l'ouverture de l'onglet, au retour sur l'appli (écouteur visibilitychange existant) et au changement de section si les données ont plus de 45 s. */
+/* Mois dont le tableau STOCK_ est nécessaire aux calculs (mois courant, précédent, DÉCEMBRE, mois source de l'unité et des prix de chaque produit) */
+function rcNeed(a,b,mi){const s=new Set([MOIS[mi],MOIS[(mi+11)%12],"DÉCEMBRE"]),ca=tcol(a),cb=tcol(b),isN=x=>typeof x==="number",isNA=x=>typeof x==="string"&&/^#N\/A/i.test(x);
+ a.r.forEach(r=>{const v=MOIS.map(m=>r[ca[nz(m)]]),i=v.findIndex(x=>isN(x)||isNA(x));if(i>=0)s.add(MOIS[i])});
+ b.r.forEach(r=>{const v=MOIS.map(m=>r[cb[nz(m)]]);let i=v.findIndex(isNA);if(i<0)for(let j=11;j>=0;j--)if(isN(v[j])){i=j;break}if(i>=0)s.add(MOIS[i])});return s}
 async function recap(){const T=async n=>{const d=await g(`/tables('${enc(n)}')/range`);return{h:d.values[0].map(String),r:d.values.slice(1)}};
  const[a,b,c]=await Promise.all(["RECAP","RECAP2","RECAP_TRÉSORERIE"].map(T)),mi=new Date().getMonth(),pm={};
  RC.pmN=mi>0?cap(MOIS[mi-1]):cap("DÉCEMBRE")+" "+(new Date().getFullYear()-1);
  if(mi>0){try{const d=await g(`/tables('STOCK_${enc(MOIS[mi-1])}')/range`),h=d.values[0].map(nz),ip=h.indexOf("PRODUITSDCI"),ic=h.indexOf("%CA");if(ip>=0&&ic>=0)d.values.slice(1).forEach(r=>{const k=nz(r[ip]);if(k&&r[ic]!=="")pm[k]=nv(r[ic])})}catch(e){}}
- const sc=await T("STOCK_"+MOIS[mi]).catch(()=>null),sp=await T("STOCK_"+MOIS[(mi+11)%12]).catch(()=>null);RC.d={a,b,c,pm,sc,sp};RC.t=Date.now();prepRC();try{const q=await solvPc();RC.pcs=q.pc;RC.yr=q.yr}catch(e){RC.pcs=null}
+ const tm={};await pool([...rcNeed(a,b,mi)].map(m=>()=>T("STOCK_"+m).then(t=>{tm[m]=t}).catch(()=>{})),4);RC.d={a,b,c,pm,tm};RC.t=Date.now();prepRC();try{const q=await solvPc();RC.pcs=q.pc;RC.yr=q.yr}catch(e){RC.pcs=null}
  $("st").dataset.s="Récapitulatif synchronisé à "+new Date().toLocaleTimeString("fr-FR");drawRecap();if(RC.sec=="liv")loadLiv(true)}
 async function rcSet(k,v){if(k=="sec"&&v!=RC.sec)rcFold(v);RC[k]=v;if(k=="q"||k=="flt"){rcList();return}drawRecap();
  if(k=="sec"){if(v=="liv")loadLiv();if(Date.now()-(RC.t||0)>45000){try{token=await tok();await recap();stat()}catch(e){}}}}
@@ -642,10 +714,10 @@ function rcLiv(){if(!RC.L)return{fix:"",body:RC.Le?`<p class="rc-e">⚠ ${esc(RC
  const L=RC.L,all=RC.lm=="TOUS"||!RC.lm,ms=all?MOIS:[RC.lm],tot=m=>L[m]?L[m].reduce((a,r)=>a+r.deb,0):0,nb=m=>L[m]?L[m].length:0,sum=ms.reduce((a,m)=>a+tot(m),0),cnt=ms.reduce((a,m)=>a+nb(m),0),mx=Math.max(1,...ms.map(tot));
  const ctl=`<div class="rc-ctl"><button type="button" id="dd-lm" class="dd" onclick="ddOpen(this)"></button><button class="rc-add" onclick="livForm()"><i class="ei">➕</i> Ajout d'une nouvelle livraison</button></div>`;
  const k=`<div class="rc-k" style="grid-template-columns:1fr 1fr;margin-bottom:6px"><div style="--c:#5aa9ff"><small>Livraisons enregistrées</small><b>${cnt}</b></div><div style="--c:#ffa94d"><small>Montant total (débit)</small><b style="font-size:15px">${fc(sum)}</b></div></div>`;
- const list=m=>nb(m)?`<ul class="lv">${L[m].map(r=>`<li><div><b>${esc(r.bl)||"—"}</b><small>Facture : <span class="df">${esc(r.fac)||"—"}</span> · Livraison : <span class="dl2">${esc(r.liv)||"—"}</span></small></div><span class="q">${fc(r.deb)}</span></li>`).join("")}</ul>`:`<p class="rc-e">Aucune livraison enregistrée.</p>`;
+ const list=m=>nb(m)?`<ul class="lv">${L[m].map(r=>`<li><div class="bh"><b>${esc(r.bl)||"—"}</b><span class="q">${fc(r.deb)}</span></div><small>Facture : <span class="df">${esc(r.fac)||"—"}</span> · Livraison : <span class="dl2">${esc(r.liv)||"—"}</span></small></li>`).join("")}</ul>`:`<p class="rc-e">Aucune livraison enregistrée.</p>`;
  const edb=(m)=>`<button type="button" class="rc-ed" ${nb(m)?"":"disabled"} onclick="livEdit('${m}')" title="Modifier ou supprimer un BL du mois" aria-label="Modifier ou supprimer un BL du mois">✏️</button>`;
- const foldL=m=>{const n=nb(m),w=Math.max(tot(m)?3:0,100*tot(m)/mx),c=n?"#5aa9ff":"#ff7a9c";
-  return `<details class="rc-c ${n?"":"nol"}" style="--c:${c}" ${RC.op["l"+m]===true?"open":""} ontoggle="RC.op['l${m}']=this.open"><summary><span><i class="ei">🚚</i> ${m}<span class="mb ${n&&tot(m)>0&&tot(m)>=mx?"top":""}"><s style="width:${w}%"></s></span></span><span class="sr"><b>${n}</b><em>▾</em></span></summary><div class="rc-in"><div class="lvs"><span>${fc(tot(m))}</span><span class="bar"><s style="width:${w}%"></s></span>${edb(m)}</div>${list(m)}</div></details>`};
+ const foldL=m=>{const n=nb(m),w=Math.max(tot(m)?3:0,100*tot(m)/mx),c=n?"#5aa9ff":"#ff7a9c",tp=n&&tot(m)>0&&tot(m)>=mx?"top":"";
+  return `<details class="rc-c lvd ${n?"":"nol"}" style="--c:${c}" ${RC.op["l"+m]===true?"open":""} ontoggle="RC.op['l${m}']=this.open"><summary><span class="ml"><i class="ei">🚚</i><span class="mn">${m}</span></span><span class="mw"><span class="ma">${fc(tot(m))}</span><span class="mb ${tp}"><s style="width:${w}%"></s></span></span><span class="sr"><b>${n}</b><em>▾</em></span></summary><div class="rc-in"><div class="lvs"><span class="la">${fc(tot(m))}</span><span class="bar ${tp}"><s style="width:${w}%"></s></span>${edb(m)}</div>${list(m)}</div></details>`};
  const body=!all?`<section class="rc-s lvm"><h3>LIVRAISONS NPSP – ${RC.lm}</h3><div class="sb"><span>${nb(RC.lm)} livraison(s) · ${fc(tot(RC.lm))}</span>${edb(RC.lm)}</div>${list(RC.lm)}</section>`:ms.map(foldL).join("");
  return{fix:ctl+k,body}}
 const grp=v=>String(Math.round(+v||0)).replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");
@@ -669,7 +741,7 @@ function rcStat(){const P=RC.P,r=RC.ref,an=RC.per=="an",lib=an?"DE L'ANNÉE 2027
  const rows=(a,f,fm,tag)=>a.length?`<ol>${a.map((p,i)=>`<li class="${tag&&tag(p,i)?"m80":""}"><i class="rk">${i+1}</i><div class="rb"><span class="nm">${esc(p.n)}</span><span class="bar"><s style="width:${Math.max(3,100*f(p)/f(a[0]))}%"></s></span></div><b class="vl">${fm(p,i)}</b></li>`).join("")}</ol>`:`<p class="rc-e" style="padding:6px 0 0">Aucune donnée pour cette période.</p>`;
  const a1=top(qv),a2=top(ben),tot80=P.reduce((s,p)=>s+Math.max(0,cav(p)),0),srt=P.filter(p=>cav(p)>0).sort((a,b)=>cav(b)-cav(a));let cum=0,n80=0;srt.forEach((p,i)=>{cum+=cav(p);p._c=tot80?cum/tot80:0;if(!n80&&p._c>=.8)n80=i+1});
  const a3=srt.slice(0,20),ctl=`<div class="rc-ctl ${an?"dis":""}"><button type="button" id="dd-rf" class="dd" onclick="ddOpen(this)" ${an?"disabled":""}></button><div class="rc-seg"><button class="${an?"":"on"}" onclick="rcSet('per','mois')">Mois</button><button class="${an?"on":""}" onclick="rcSet('per','an')">De l'année</button></div></div>`;
- const acc=(k,c,ico,tit,sub,inner)=>`<section class="acc ${RC.op[k]===true?"open":""}" style="--c:${c}"><div class="acc-h" onclick="accTog(this,'${k}')"><span><i class="ei">${ico}</i> ${tit}</span><em>▾</em></div><div class="acc-b rc-in"><div class="sb">${sub}</div>${inner}</div></section>`;
+ const acc=(k,c,ico,tit,sub,inner)=>`<section class="acc ${RC.op[k]===true?"open":""}" style="--c:${c}"><div class="acc-h" onclick="accTog(this,'${k}')"><span class="ah"><i class="ei">${ico}</i><span class="at">${tit}</span></span><em>▾</em></div><div class="acc-b rc-in"><div class="sb">${sub}</div>${inner}</div></section>`;
  const body=`<div id="rc-st">`+acc("s1","#3AFEEB","🏆","TOP 20 DES PRODUITS LES MIEUX VENDUS",lib,rows(a1,qv,p=>`${fn(qv(p))}&nbsp;${esc(unS(p.u))}`))
  +acc("s2","#4be38a","💰","TOP 20 DES PRODUITS LES PLUS RENTABLES",lib+" · quantités vendues × marge unitaire",rows(a2,ben,p=>fc(ben(p))))
  +acc("s3","#ffd77a","📈","TOP 20 DES PRODUITS CONTRIBUANT À 80 % DU CHIFFRE D'AFFAIRES CUMULÉ",lib+(n80?` · ${n80} produit(s) (${pc1(n80/Math.max(1,P.length),0)} des références) = 80 % du CA`:""),rows(a3,cav,p=>`${fc(cav(p))}<small>${pc1(cav(p)/tot80)} · cumul ${pc1(p._c,0)}</small>`,(p,i)=>i+1==n80))+`</div>`;
@@ -682,7 +754,7 @@ function rcTre(){const T=RC.T,M=T.m.slice();if(!M.length)return{fix:"",body:`<p 
  <div class="lgd"><span><i class="g1"></i>Chiffre d'affaires</span><span><i class="g2"></i>Dépenses</span><span class="vvl" onclick="vvNote()"><i class="g3"></i>Versement NPSP validé*</span><span><i class="g4"></i>Taux de recouvrement NPSP</span></div>
  <div id="vvn" class="vvn hide">*Montant validé après le mois d'exercice et versé à la NPSP le mois en cours ou suivants.</div><div id="rc-tip" class="hide"></div></details>
  
- <details class="rc-s rc-d" ${RC.op.det===true?"open":""} ontoggle="RC.op.det=this.open"><summary><h3>DÉTAIL PAR MOIS</h3><em class="ind">▾</em></summary><div class="sc" style="margin-top:8px"><table class="rc-t"><tr><th>Mois</th><th>Chiffre d'affaires</th><th>Recettes</th><th>Total Versé</th><th>Dépenses</th><th>Vers.NPSP validé</th><th>Taux</th></tr>${T.m.map((o,i)=>`<tr class="z${i%2}"><td>${o.l}</td><td>${fn(o.ca)}</td><td>${fn(o.rec)}</td><td>${fn(o.ver)}</td><td>${fn(o.dep)}</td><td>${fn(o.vv)}</td><td>${pc1(o.tx,0)}</td></tr>`).join("")}${T.tot?`<tr class="tot"><td>Total</td><td>${fn(tt.ca)}</td><td>${fn(tt.rec)}</td><td>${fn(tt.ver)}</td><td>${fn(tt.dep)}</td><td>${fn(tt.vv)}</td><td>${pc1(tt.tx,0)}</td></tr>`:""}</table></div></details>`}}
+ <details class="rc-s rc-d" ${RC.op.det===true?"open":""} ontoggle="RC.op.det=this.open"><summary><h3>DÉTAIL PAR MOIS (Montants en F CFA)</h3><em class="ind">▾</em></summary><div class="sc" style="margin-top:8px"><table class="rc-t"><tr><th>Mois</th><th class="wc">Chiffre d'affaires</th><th class="wc">Recettes</th><th class="wc">Total Versé</th><th class="wc">Dépenses</th><th class="wc">Vers.NPSP validé</th><th>Taux</th></tr>${(()=>{const K=["ca","rec","ver","dep","vv"],mx={};K.forEach(k=>mx[k]=Math.max(0,...T.m.map(o=>o[k])));const c=(o,k)=>`<td class="wc c-${k}"><span class="${o[k]>0&&o[k]===mx[k]&&o!==tt?"hi":""}">${fn(o[k])}</span></td>`;return T.m.map((o,i)=>`<tr class="z${i%2}"><td>${o.l}</td>${K.map(k=>c(o,k)).join("")}<td class="c-tx">${pc1(o.tx,0)}</td></tr>`).join("")})()}${T.tot?`<tr class="tot"><td>Total</td>${["ca","rec","ver","dep","vv"].map(k=>`<td class="wc c-${k}">${fn(tt[k])}</td>`).join("")}<td class="c-tx">${pc1(tt.tx,0)}</td></tr>`:""}</table></div></details>`}}
 function vvNote(){$("vvn").classList.toggle("hide")}
 function cdv(M){const W=380,H=290,ml=46,mr=34,mt=12,mb=62,w=W-ml-mr,h=H-mt-mb,n=M.length,bw=w/n,mx0=Math.max(1,...M.map(o=>Math.max(o.ca,o.dep,o.vv))),pw=Math.pow(10,Math.floor(Math.log10(mx0))),mx=Math.ceil(mx0/pw*2)/2*pw||1,Y=v=>mt+h-h*v/mx;
  const tm=Math.max(0,...M.map(o=>o.tn==null?0:o.tn)),stp=[.05,.1,.2,.25,.5,1].find(q=>q*4>=tm*1.02)||1,px=stp*4,YP=v=>mt+h-h*v/px;
@@ -703,16 +775,16 @@ function cdtTip(i){const o=RC.cm[i],ch='<svg viewBox="0 0 16 16" width="16" heig
 function cdtClose(){document.querySelectorAll("[id^=ch]").forEach(e=>e.setAttribute("opacity",0));$("rc-tip").classList.add("hide")}
 
 /* --- PRODUITS (DCI) --- */
-function rcProdCtl(){const P=RC.P,cnt=k=>k=="all"?P.length:k=="rup"?P.filter(p=>p.rup).length:P.filter(p=>p.cat==k&&!p.rup).length;
- const F=[["all","Tous","#3AFEEB"],["urg","Urgence","#ff6b6b"],["sug","Suggestions","#ffa94d"],["ok","Suffisant","#4be38a"],["rup","Rupture","#b794ff"],["sv","À surveiller","#5aa9ff"]];
+function rcProdCtl(){const P=RC.P,cnt=k=>k=="all"?P.filter(p=>!p.rup).length:k=="rup"?P.filter(p=>p.rup).length:P.filter(p=>p.cat==k&&!p.rup).length;
+ const F=[["all","Tous","#3AFEEB"],["urg","Urgence","#ff6b6b"],["sug","Suggestions","#ffa94d"],["ok","Suffisant","#4be38a"],["rup","Rupture","#b794ff"],["sv","À Surveiller","#5aa9ff"]];
  return`<div class="rc-sr"><input id="rcq" type="search" placeholder="Rechercher un produit…" value="${esc(RC.q)}" oninput="rcSet('q',this.value)"><button class="wd" onclick="dispoWord()" title="Génère la disponibilité des produits recouvrables en format Word" aria-label="Génère la disponibilité des produits recouvrables en format Word"><i class="ei">📄</i> Disponibilité (Word)</button></div><div class="rc-f">${F.map(([k,l,c])=>`<button style="--c:${c}" class="${RC.flt==k?"on":""}" onclick="rcSet('flt','${k}')">${l} (${cnt(k)})</button>`).join("")}</div>`}
 function rcList(){const el=$("rc-pl");if(!el)return;const q=nz(RC.q),K=["all","urg","sug","ok","rup","sv"];
  document.querySelectorAll(".rc-f button").forEach((b,i)=>b.classList.toggle("on",K[i]==RC.flt));
- const L=RC.P.filter(p=>(RC.flt=="all"||(RC.flt=="rup"?p.rup:(p.cat==RC.flt&&!p.rup)))&&(!q||nz(p.n).includes(q)));
+ const L=RC.P.filter(p=>(RC.flt=="all"?!p.rup:(RC.flt=="rup"?p.rup:(p.cat==RC.flt&&!p.rup)))&&(!q||nz(p.n).includes(q)));
  el.innerHTML=L.length?L.map(p=>{const c=p.rup?"rup":p.cat,va=p.m2.va,cl=va.startsWith("▲")?"up":va.startsWith("▼")?"dn":"";
-  return`<details class="pc ${c}"><summary><span class="pn">${esc(p.n)}</span><span class="pill">${CAT[c][0]}</span><span class="ps">Stock : ${dv(p.sd,v=>fn(v))} ${esc(p.u)} pour ${dv(p.ms,v=>fn(v,1))} mois</span></summary>
+  return`<details class="pc ${c}"><summary><span class="pn">${esc(p.n)}${p.nw?'<span class="nvx">Nouveau</span>':""}</span><span class="pill">${CAT[c][0]}</span><span class="ps">Stock : ${dv(p.sd,v=>fn(v))} ${esc(p.u)}${typeof p.ms==="number"?" pour "+fn(p.ms,1)+" mois":""}</span></summary>
   <div class="pg"><div><small>Unité de comptage</small><b>${esc(p.u)||"—"}</b></div><div><small>Conso. mensuelle moyenne</small><b>${dv(p.cmm,v=>fn(v,1))}</b></div><div><small>Stock dispo & utilisable</small><b>${dv(p.sd,v=>fn(v))}</b></div><div><small>Mois de stock disponible</small><b>${dv(p.ms,v=>fn(v,1))}</b></div>
-  <div class="w ob"><small>Observations</small><b><i class="ei">${EMO[c]}</i> ${esc(p.obs)||"—"}</b></div><div><small>Prix d'achat unitaire</small><b>${p.m2.pa==null?"—":fc(p.m2.pa)}</b></div><div><small>Prix de vente unitaire</small><b>${p.m2.pv==null?"—":fc(p.m2.pv)}</b></div><div><small>Marge unitaire</small><b>${fc(p.mg)}</b></div><div><small>Variation des ventes</small><b class="${cl}">${esc(/🚫/.test(va)?"":va)||"—"}</b></div>
+  <div class="w ob"><small>Observations</small><b style="color:${OBC[p.cat]}">${p.rup?'<i class="ei">'+EMO.rup+"</i> ":""}${esc(p.obs)||"—"}</b></div><div><small>Prix d'achat unitaire</small><b>${p.m2.pa==null?"—":fc(p.m2.pa)}</b></div><div><small>Prix de vente unitaire</small><b>${p.m2.pv==null?"—":fc(p.m2.pv)}</b></div><div><small>Marge unitaire</small><b>${p.m2.pa==null||p.m2.pv==null?"—":fc(p.mg)}</b></div><div><small>Variation des ventes</small><b class="${cl}">${esc(/🚫/.test(va)?"":va)||"—"}</b></div>
   <div><small>% CA du mois précédent (${esc(RC.pmN||"—")})</small><b>${p.pcaM==null?"—":pc1(p.pcaM,2)}</b></div><div><small>% CA annuel</small><b>${pc1(p.pcaA,2)}</b></div></div></details>`}).join(""):`<p class="rc-e">Aucun produit ne correspond.</p>`}
 
 const FX=(()=>{let xb=null,cv,cx,P=[],W=0,H=0,raf=0,em=false,kind="",last=0,T=0,acc=0,minEnd=0,id=0,mt=0,box=null,art=null,fade=0;
